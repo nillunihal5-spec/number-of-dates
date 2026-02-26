@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body >
+    <div class = "container">
+        <input type="date" id="aa">
+        <button onclick="bye()">Click</button>
+        <h1 id="response"></h1>
+        <script>
+            function hello(){
+                document.write("hello");
+            }
+            function bye(){
+                var dob=document.getElementById("aa").value;
+                if(dob == ""){
+                    document.getElementById("response").innerHTML = "please enter a date";
+                    return;
+                }
+                var birthDate = new Date(dob);
+                var today = new Date();
+                var age = today.getFullYear()-birthDate.getFullYear();
+                var monthDifference = today.getMonth()-birthDate.getMonth();
+                var diff=today-birthDate;
+                var difff=Math.floor(diff/(1000*60*60*24));
+                if(monthDifference<0||(monthDifference==0 && today.getDate()<birthDate.getDate())){
+                    age--;
+                }
+                document.getElementById("response").innerHTML = "your age is:"+age+"years <br>"+" You have lived:"+difff+"days";
+                
+            }
+        </script>
+</body>
+</html>
